@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chloe — Parent-School Communication Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f9fa;--surface:#fff;--border:#e0e3e7;--text:#1f2328;--dim:#636c76;--teacher:#cf222e;--tbg:#fff5f5;--parent:#0969da;--pbg:#f0f7ff;--event:#9a6700;--ebg:#fffbeb;--action:#1a7f37;--abg:#f0fff4;--r:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans TC',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;font-size:14px}
+.hero{padding:48px 24px 28px;text-align:center;background:#fff;border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(1.3rem,3.5vw,1.8rem);font-weight:700;letter-spacing:-0.3px}
+.hero .sub{color:var(--dim);font-size:.82rem;margin-top:4px;font-weight:400}
+.stats{display:flex;justify-content:center;gap:48px;padding:24px 20px;background:#fff;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.stat{text-align:center}
+.stat b{display:block;font-size:1.8rem;font-weight:700;line-height:1.1}
+.stat span{font-size:.65rem;text-transform:uppercase;letter-spacing:2px;color:var(--dim);margin-top:2px;display:block}
+.legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:16px 20px 24px;background:#fff;border-bottom:1px solid var(--border)}
+.leg{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--dim)}
+.leg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.controls{text-align:center;padding:20px}
+.btn{padding:6px 20px;background:#fff;border:1px solid var(--border);border-radius:20px;color:var(--dim);font-size:.75rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn:hover{border-color:var(--text);color:var(--text)}
+.timeline{position:relative;max-width:720px;margin:0 auto;padding:0 20px 60px}
+.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1.5px;background:var(--border)}
+@media(min-width:600px){.timeline::before{left:28px}}
+.month{position:relative;margin:36px 0 20px;padding-left:48px}
+@media(min-width:600px){.month{padding-left:60px}}
+.month span{display:inline-block;background:var(--bg);border:1px solid var(--border);padding:4px 16px;border-radius:16px;font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.entry{position:relative;margin-bottom:14px;padding-left:48px}
+@media(min-width:600px){.entry{padding-left:60px}}
+.entry::before{content:'';position:absolute;left:20px;top:14px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%);z-index:2;border:2px solid var(--bg)}
+@media(min-width:600px){.entry::before{left:28px}}
+.entry.teacher::before{background:var(--teacher)}
+.entry.parent::before{background:var(--parent)}
+.entry.event::before{background:var(--event)}
+.entry.action::before{background:var(--action)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:box-shadow .2s}
+.card:hover{box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card-top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card-date{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim)}
+.card-tag{font-size:.65rem;font-weight:600;padding:2px 8px;border-radius:4px}
+.entry.teacher .card-tag{color:var(--teacher);background:var(--tbg)}
+.entry.parent .card-tag{color:var(--parent);background:var(--pbg)}
+.entry.event .card-tag{color:var(--event);background:var(--ebg)}
+.entry.action .card-tag{color:var(--action);background:var(--abg)}
+.card-title{padding:0 16px 12px;font-size:.84rem;font-weight:500;line-height:1.5;color:var(--text)}
+.card-title-en{font-size:.78rem;color:var(--dim);font-weight:400;margin-top:2px}
+.arrow{display:inline-block;transition:transform .25s;margin-left:4px;font-size:.6rem;color:var(--dim)}
+.card.open .arrow{transform:rotate(90deg)}
+.card-to{padding:0 16px 8px;font-size:.65rem;color:var(--dim);font-family:'JetBrains Mono',monospace}
+.card-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.card.open .card-body{max-height:3000px}
+.card-content{padding:12px 16px 14px;font-size:.8rem;color:var(--dim);line-height:1.8;border-top:1px solid var(--border);white-space:pre-wrap}
+.card-context{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:.75rem;line-height:1.6;background:#f6f8fa;border-left:3px solid var(--border);color:var(--dim)}
+.footer{text-align:center;padding:32px 20px 48px;color:var(--dim);font-size:.7rem;border-top:1px solid var(--border);margin-top:20px}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>Parent-School Communication Timeline<br>家校溝通時間線</h1>
+<div class="sub">Student: Chloe ｜ 4th Grade Bilingual Class ｜ Marengo Elementary<br>Period: December 2025 – March 2026 ｜ Teachers: Ms. Priscilla Dea & Ms. Kristen Tsang</div>
+</div>
+<div class="stats">
+<div class="stat"><b>16+</b><span>Written Communications<br>書面溝通次數</span></div>
+<div class="stat"><b>9</b><span>Weeks / 週</span></div>
+<div class="stat"><b>2</b><span>Parent Replies<br>家長回覆</span></div>
+<div class="stat"><b>4</b><span>Max in One Day<br>單日最高</span></div>
+</div>
+<div class="legend">
+<div class="leg"><i style="background:var(--teacher)"></i>Teacher Email 老師郵件</div>
+<div class="leg"><i style="background:var(--parent)"></i>Parent Reply 家長回覆</div>
+<div class="leg"><i style="background:var(--action)"></i>Parent Formal Letter 家長正式信函</div>
+<div class="leg"><i style="background:var(--event)"></i>School Incident 校園事件</div>
+</div>
+<div class="controls"><button class="btn" onclick="document.querySelectorAll('.card').forEach(c=>c.classList.toggle('open'))">Expand / Collapse All 展開 / 收合全部</button></div>
+<div class="timeline" id="tl"></div>
+<div class="footer">Prepared for Parent-Teacher Conference ｜ 為家長會議準備 ｜ 2026-03-10</div>
+<script>
+const D=[
+{m:"December 2025 / 12月"},
+{d:"12/18",t:"teacher",f:"Ms. Dea",to:"Parent",
+ti:"學業進度通知",te:"Academic Progress Update",
+b:"Your child will have a chance to retake your math test for Unit 4 tomorrow on paper. Make sure to have your child go over the practice tests on Think Central, read the step by step hints, and double check work. Thank you for your support at home!"},
+{d:"12/18 — 2nd",t:"teacher",f:"Ms. Dea",to:"Parent",
+ti:"學業成績與作業狀況通知",te:"Academic Performance & Assignment Status",
+b:"Chloe completed her math retest today and got the same score of 53%. Please look over her test with her. I also passed back their Chinese quiz yesterday. She got a 43%. Please have her review that as well. She also has some missing assignments - her Chinese poem and her Lesson 40 Chinese packet. She also had a packet from Lesson 39 that she never turned in to Ms. Chen. She can complete all these things over break and give them to me when we return. They are all in her homework folder.\n\nIt has been challenging for her to complete tasks at school, so she will need support at home. We have a weekly calendar on Google Classroom that lists all of the assignments. Please check in with her daily to make sure she understands what she should be completing. We will continue to update you on her progress as needed. Please expect a follow up email from us once we see some improvement thanks to your partnership at home. Thank you!"},
+
+{m:"January 2026 / 1月"},
+{d:"1/6",t:"teacher",f:"Ms. Dea",to:"Chloe, Parent",
+ti:"作業攜帶提醒",te:"Assignment Reminder",
+b:"Chloe forgot her Chinese poem art and Lesson 40 packet at home. Could you have her put it in her backpack to turn in tomorrow? Thanks!",
+ctx:"Note: Same email was sent twice on this date. 備註：同日重複寄送一次。"},
+{d:"1/8",t:"teacher",f:"Ms. Dea",to:"Parent (BCC)",
+ti:"行政通知",te:"Administrative Notice",
+b:"Just a reminder that the pink Intent to Return forms are due tomorrow. Thanks!"},
+{d:"1/14",t:"teacher",f:"Ms. Dea",to:"Chloe, Parent, Ms. Tsang",
+ti:"課堂表現與學業綜合通知",te:"Classroom Performance & Academic Update",
+b:"We have been concerned about Chloe's ability to complete assignments and stay focused in class. She is frequently unable to finish tasks even with consistent support and redirection from us. It is impacting her learning and progress and your support will be needed at home. To help her keep up with her assignments and learning, she will need regular, dedicated time at home each day to do her work. She does also need targeted support in math. She was unable to complete her quick quiz today so I will have her bring it home. We are currently working on measurement and preparing for our test on Friday.\n\nAs a reminder, our weekly calendar is posted on Google Classroom every Monday. She will need help checking on her homework daily. You can have her show you each assignment and check for completion. She has daily math homework and reading. For Chinese, there is a packet due next Friday and assignments on Google Classroom. For Social Studies, she is currently working on a Missions Research outline. We are about halfway through the school year and we do have concerns about her independence. We will continue to support her at school and am looking forward to her progress as we partner together to help her be successful, thank you!"},
+{d:"1/14",t:"parent",f:"Parent",to:"Ms. Dea",
+ti:"家長回覆：配合與行動方案",te:"Parent Reply: Cooperation & Action Plan",
+b:"Hi,\nThanks for the update on Chloe. We've actually been a bit concerned about her focus too, so we really appreciate you looking out for her and sharing those details.\nWe're definitely going to be more hands-on at home to make sure she's staying on top of everything. We'll start checking google classroom with her every night — we really want to help her get more independent with her work.\nAlso, just a heads-up that we actually started some extra math tutoring for her earlier this year. Hopefully the extra practice helps her feel more confident and keep up with the pace in class. We'll be sure to go over that measurement quiz with her as soon as she brings it home to get ready for Friday's test.\nThanks again for the guidance. Please let us know if there's anything else we should be focusing on!",
+ctx:"Parent actions taken: arranged private math tutoring, committed to daily Google Classroom check-ins. 家長採取的行動：安排數學家教、承諾每日檢查 Google Classroom。"},
+{d:"1/16",t:"teacher",f:"Ms. Dea",to:"Ms. Tsang, Parent (BCC)",
+ti:"數學補考通知",te:"Math Retest Notification",
+b:"Your child will have a chance to retake the Unit 5 math test on paper next Wednesday. Make sure to have them go over the practice tests on Think Central, read the step by step hints, and double check their work. Thank you for your support at home!"},
+{d:"1/16 — 2nd",t:"teacher",f:"Ms. Dea",to:"Chloe, Parent",
+ti:"數學練習建議",te:"Math Practice Suggestion",
+b:"For math, It will help if Chloe completes her daily assignments on Think Central. It is a good way for her to practice her skills and check her work. She also has a couple of practice tests she can do for Unit 5. Thank you!"},
+{d:"1/23",t:"teacher",f:"Ms. Dea",to:"Chloe, Parent, Ms. Tsang",
+ti:"學業進度跟進",te:"Academic Progress Follow-up",
+b:"Just following up regarding my previous email. She was not able to complete her Chinese packet. She tried to turn it in twice, even after I told her it was incomplete. I talked to her about using her best effort to complete work and only turning things in when she's finished. She also has not completed her Mission Slides that were due today. She can work on this during the weekend. She received a 71% on her math retest so we will take that score instead of her previous one of 64%. We are now working on fractions. Completing her daily math homework on Think Central and her homework book will help her practice math skills.\n\nWe give ample time in class to complete assignments, but she will need additional time and support at home. She may need dedicated time in a quiet area at home each day, as well as daily check-ins regarding her progress. She will only be successful with your help and support, thanks!"},
+{d:"1/25",t:"parent",f:"Parent",to:"Ms. Dea, Ms. Tsang, Chloe",
+ti:"家長回覆：持續配合與反饋",te:"Parent Reply: Continued Cooperation & Feedback",
+b:"Hello Ms. Dea, Thank you for letting me know. I just wanted to follow up and share a bit from our side. We have been checking in with Chloe at home over the past couple of weeks and talking through the assignments with her. Once we went over the details, things seemed clearer and not as serious as they first sounded. For the Chinese assignment, Chloe explained that the feedback was about the sentences in the first chapter being too short. That part was done with my guidance, so thank you for pointing it out. I'll make sure to help her more with this on future work. Regarding the Mission Slides presentation, I was a little surprised to hear there was an issue. Parents had actually set up a group chat for this project, and we've been scheduling time almost every day for the kids to meet online and work together. One day they also met at a classmate's house to continue the project. That said, I'll remind Chloe again about making sure everything is fully completed and turned in. We'll continue to support her at home and keep reinforcing expectations. Thank you for the feedback.",
+ctx:"Parent continued full cooperation despite email frequency increasing after first reply. 家長持續全力配合，儘管在第一次回覆後郵件頻率反而增加。"},
+{d:"1/26",t:"teacher",f:"Ms. Tsang",to:"Parent, Ms. Dea, Chloe",
+ti:"學業與課堂觀察",te:"Academic & Classroom Observation",
+b:"Thank you for your follow up at home. We do appreciate your follow up at home especially as the math is getting more challenging and workload increases as we enter the middle of the school year in preparation for 5th grade. We also have a weekly ELA packet, which was due today, and she hadn't worked on it all week. This is always given at the beginning of the week. We will remind Chloe of the weekly calendar we have posted on Google Classroom. However, your support at home is greatly appreciated. Hopefully we will see some improvement in her work progress before we meet for parent teacher conferences in March.\n\nIn regards to the mission report, I gave the students a week to complete the research part and another week to complete the slides. The report is actually an individual project. With both sections of the mission report, I gave them time in class (at least 30 minutes every day) to work on it. Many students actually finished both parts of this project in class. Although it is great that the kids can work together, it actually could be a part of the distraction that causes the work to not be completed on time for Chloe. She is very social and enjoys her friends, although may not be so productive for her in getting work done.\n\nThank you for your support at home, Mrs. Tsang"},
+{d:"1/30",t:"teacher",f:"Ms. Tsang",to:"Chloe, Parent, Ms. Dea",
+ti:"課間行為通知",te:"Recess Behavior Notice",
+b:"I am writing to let you know that Chloe has been looking into backpacks that are not hers during recess and PE times. The rules at Marengo are to make sure we do not linger in the hallways at recess/PE times and she knows that. Today, she mentioned that she was trying to put kind notes into others' backpacks due to Kindness week. I told her that regardless of that, she needs to not be looking into backpacks. Last week, she was also looking into backpacks that were not hers and we had to tell her to not do that. We appreciate your support at home.",
+ctx:"Context from student: Chloe was placing kind notes in classmates' backpacks during school Kindness Week. A classmate accompanied her on both occasions. 學生陳述：Chloe 於學校 Kindness Week 期間放友善小紙條給同學，兩次均有同學陪同。"},
+
+{m:"February 2026 / 2月"},
+{d:"2/5",t:"teacher",f:"Ms. Dea",to:"Chloe, Parent",
+ti:"圖書館還書通知",te:"Library Book Reminder",
+b:"Chloe has had overdue library books since before Winter Break. Please help her find them and bring them to school. Please also remind her to keep her library books at school so we can keep this from happening again. Thanks!"},
+{d:"2/20",t:"teacher",f:"Ms. Dea",to:"Parent (BCC)",
+ti:"中文作業通知 (1/4)",te:"Chinese Assignment Notice (1 of 4)",
+b:"Your child needs to work on writing one paragraph of their story in their Chinese notebooks. Requirements are posted on Google Classroom. They can show me on Monday. Thank you!"},
+{d:"2/20 — 2nd",t:"teacher",f:"Ms. Dea",to:"Parent (BCC)",
+ti:"中文作業通知 (2/4)",te:"Chinese Assignment Notice (2 of 4)",
+b:"Your child still needs to finish their Chinese packet. They are usually given two weeks for this. Please have them turn it in on Monday, thanks!"},
+{d:"2/20 — 3rd",t:"teacher",f:"Ms. Dea",to:"Chloe, Parent, Ms. Tsang",
+ti:"課堂專注力通知 (3/4)",te:"Classroom Focus Notice (3 of 4)",
+b:"Chloe is having an increasingly difficult time staying focused during class. She has a lot of missing assignments. She really needs your daily support checking in on her homework. Please make sure she is working on all of her assignments this weekend. Thank you."},
+{d:"2/20 — 4th",t:"teacher",f:"Ms. Dea",to:"Ms. Tsang, Parent (BCC)",
+ti:"課間互動通知 (4/4)",te:"Recess Interaction Notice (4 of 4)",
+b:"We had to speak to a few of the students today about recess interactions. We reminded them of the importance of being kind and inclusive. The words that we use matter, and it is important to say things that will lift others up, not put them down. As always, if something is happening repeatedly during recess, they need to let the yard supervisor know. We are letting you know so that you can follow up at home. It is our hope that this will not happen again, and that we can learn how to interact and play with each other respectfully. Thanks for your support!",
+ctx:"Four written communications were sent on this single day. 此日共發送四封書面溝通。"},
+{d:"2/22",t:"action",f:"Parent",to:"Ms. Dea (CC: Ms. Tsang)",
+ti:"家長正式書面回覆",te:"Parent Formal Written Response",
+b:"Formal bilingual letter addressing:\n正式中英雙語信函，內容涵蓋：\n\n• Disclosure of Chloe's ADHD diagnosis (diagnosed in 2nd grade, treated for 2 years)\n   正式告知 Chloe 的 ADHD 診斷（二年級確診，治療兩年）\n\n• Request for school support and accommodations\n   詢問學校的支持與調整方案\n\n• Questions regarding communication frequency and pattern\n   對溝通頻率與模式的疑問\n\n• Questions regarding peer interaction procedures\n   對同儕事件處理程序的詢問"},
+{d:"Late Feb",t:"teacher",f:"Ms. Dea",to:"Parent",
+ti:"老師回覆：SST 提議",te:"Teacher Response: SST Proposal",
+b:"In regards to recess, we spoke to all students involved and emailed all parents. We trust that this will not happen again. Thanks for your support.\n\nThank you for sharing her medical diagnosis. As educators, we are actually not able to ask about any medical conditions as it is not our scope of expertise. Anything medical is up to the parents to disclose. We are only able to share our concerns and observations at school. The goal of all our communications with parents is to help their child meet grade level progress and to partner with parents to help their child succeed at home and at school. Because she does have a medical diagnosis, we are able to set up what is called an SST (Student Success Team) meeting with our school counselor and assistant principal. This meeting will aim to help support Chloe as well as implement any accommodations, if needed. If this is something you are interested in, please let us know and we will work on getting a meeting scheduled. Thanks!"},
+{d:"Late Feb — 2nd",t:"teacher",f:"Ms. Dea",to:"Parent",
+ti:"老師補充：Accommodations 清單",te:"Teacher Follow-up: Accommodations List",
+b:"Ok great. We will discuss more in person at our parent conference for Chloe.\n\nHere are some of the accommodations we have been doing at school to help Chloe. Please share this with the medical team. Please know that we are doing all we can to help her at school, but we are still concerned about her progress in 4th grade. We can go over these in more detail at our conference. Thanks!\n\n• preferential seating away from distractions\n• flexible seating\n• redirection\n• reminders to stay focused and stay on task\n• visual cues\n• to do lists\n• breaking down assignments\n• daily check ins\n• extended time on assignments\n• communication with parents",
+ctx:"This was the first time accommodations were mentioned in any written communication since December. 這是自十二月以來所有書面溝通中首次提及 accommodations。"},
+
+{m:"March 2026 / 3月"},
+{d:"3/9",t:"event",f:"School Incident 校園事件",to:"",
+ti:"學生身體不適事件",te:"Student Health Incident",
+b:"Chloe felt unwell in the morning at school. She asked the teacher for permission to go to the office to call home. The request was not granted. Chloe remained at school for the entire day until regular dismissal in the afternoon. Upon returning home, she developed a high fever.\n\nChloe 早上在學校感到身體不舒服，向老師詢問能否去辦公室打電話回家。老師未允許。Chloe 在學校撐過整天直到下午正常放學。回家後發高燒。"},
+{d:"3/10",t:"event",f:"Conference 家長會議",to:"",
+ti:"家長會議議題",te:"Parent-Teacher Conference Agenda",
+b:"Topics for discussion 討論議題：\n\n1. Communication pattern since December\n    自十二月以來的溝通模式\n\n2. School support plan for Chloe going forward\n    學校未來對 Chloe 的支持計畫\n\n3. Peer interaction procedures and fairness\n    同儕事件處理程序與公平性\n\n4. For students who tend to be quiet or do not report incidents to teachers — how does the school ensure they are not silently experiencing unkind treatment from peers?\n    對於沉默型、不善於向老師反映狀況的學生，學校如何確保他們不會在無聲中承受來自同儕的不友善對待？\n\n5. March 9th health incident — student request to contact parent\n    3月9日身體不適事件 — 學生要求聯繫家長"}
+];
+
+const tl=document.getElementById('tl');
+D.forEach(item=>{
+  if(item.m){
+    const m=document.createElement('div');
+    m.className='month';
+    m.innerHTML=`<span>${item.m}</span>`;
+    tl.appendChild(m);
+    return;
+  }
+  const el=document.createElement('div');
+  el.className=`entry ${item.t}`;
+  const labels={teacher:'Teacher 老師',parent:'Parent 家長',event:'Event 事件',action:'Formal 正式信函'};
+  const toLine=item.to?`<div class="card-to">→ ${item.to}</div>`:'';
+  const ctxHtml=item.ctx?`<div class="card-context">${item.ctx}</div>`:'';
+  const titleEn=item.te?`<div class="card-title-en">${item.te}</div>`:'';
+  el.innerHTML=`<div class="card" onclick="this.classList.toggle('open')">
+    <div class="card-top"><span class="card-date">${item.d}</span><span class="card-tag">${labels[item.t]}</span></div>
+    <div class="card-title">${item.ti} <span class="arrow">▶</span>${titleEn}</div>${toLine}
+    <div class="card-body"><div class="card-content">${item.b}${ctxHtml}</div></div></div>`;
+  tl.appendChild(el);
+});
+</script>
+</body>
+</html>
